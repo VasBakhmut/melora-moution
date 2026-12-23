@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELORA | Artisan Honey Cake &amp; Medovik</title>
+<meta name="description" content="Discover MELORA's layered honey cake, where golden honey, delicate baked layers and silky cream come together in a beautifully balanced dessert.">
+<meta property="og:title" content="MELORA | Artisan Honey Cake &amp; Medovik">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Discover MELORA's layered honey cake, where golden honey, delicate baked layers and silky cream come together in a beautifully balanced dessert.">
+<meta property="og:image" content="assets/images/table.webp">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(assets/fonts/bodoni-moda.woff2);font-weight:400 900;font-display:swap}
+@font-face{font-family:Inter;src:url(assets/fonts/inter.woff2);font-weight:100 900;font-display:swap}
+:root{
+ --night:#211309;--chocolate:#382015;--caramel:#8B4E20;--honey:#D69A35;--gold:#E7BD70;
+ --cream:#F5EBDD;--ivory:#FFF8ED;--text-light:#FFF3DF;--text-dark:#382519;--accent:#BC8A47;
+ --H:100svh;--edge:5vw;--gap:clamp(18px,3.7svh,44px);
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{background:var(--night);color:var(--text-light);font:400 16px Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button,input,textarea{font:inherit}
+button{background:none;border:0;padding:0}
+button,a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+:focus-visible{outline:3px solid var(--honey);outline-offset:5px}
+h1,h2,.serif,.brand b{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:500;font-optical-sizing:none;font-variation-settings:"opsz" 11;letter-spacing:-.061em;line-height:.98}
+header{position:fixed;z-index:8;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:clamp(18px,4.6svh,60px) var(--edge);pointer-events:none}
+header>*{pointer-events:auto}
+.dark{color:var(--text-dark)}
+.brand{flex-direction:column;gap:7px}
+.brand b{font-size:clamp(30px,3vw,66px);letter-spacing:.025em;line-height:1}
+.brand small,.label,.scroll{font-size:clamp(10px,.84vw,15px);letter-spacing:.19em;font-weight:500;text-transform:uppercase}
+.brand small{font-size:clamp(8px,.66vw,14px);letter-spacing:.215em}
+nav{display:flex;align-items:center;gap:3vw;font-size:clamp(14px,1.05vw,19px)}
+nav a:hover,.links a:hover{color:var(--gold)}
+.dark a:hover{color:var(--caramel)}
+.outline{border:1px solid var(--gold);padding:0 1.8em;border-radius:4px;min-height:clamp(44px,3.4vw,64px);transition:background .25s,color .25s}
+.dark .outline{border-color:var(--caramel)}
+.outline:hover,.dark .outline:hover{background:var(--gold);color:var(--night)}
+.menu{width:44px;flex-direction:column;gap:8px;align-items:end;margin-left:-.6vw}
+.menu:before,.menu:after{content:"";width:33px;height:1.5px;background:currentColor}
+.rail{position:fixed;right:2.35vw;top:50%;transform:translateY(-50%);z-index:8;display:grid;gap:7px;color:var(--gold)}
+.rail.dark{color:var(--caramel)}
+.rail i{height:clamp(30px,5svh,72px);width:1px;background:currentColor;opacity:.32}
+.rail i.active{opacity:1;width:2px}
+#lighting,#lighting>div,#stage,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lighting{z-index:1;background:radial-gradient(ellipse 65% 80% at 32% 48%,#765022,#422817 42%,#211309)}
+#lighting>div{opacity:0}
+#roast{background:linear-gradient(#211309,#302015)}
+#milk{background:radial-gradient(ellipse at 45% 50%,#FFF8ED,#F5EBDD 75%)}
+#finish{background:radial-gradient(ellipse 65% 75% at 50% 45%,#815326,#462918 45%,#211309)}
+#word{position:absolute;bottom:4%;width:100%;text-align:center;font-size:13vw;color:#dab88c;opacity:0}
+#stage,canvas{z-index:2;overflow:hidden;transform-origin:0 0}
+#subject{position:absolute;width:100%;aspect-ratio:16/9;transform-origin:center;will-change:transform}
+#subject img{position:absolute;width:100%;height:100%;opacity:0}
+#subject img:first-child{opacity:1}
+section{position:relative}
+.s-hero,.pin{height:var(--H)}
+.s-hero .copy,.s-layers .copy,.s-craft .copy{will-change:opacity}
+.s-craft{height:calc(var(--H)*.58)}
+.s-layers{height:calc(var(--H)*1.19);color:var(--text-dark)}
+.s-cake{height:calc(var(--H)*2.3)}
+.pin{position:sticky;top:0;z-index:4;pointer-events:none}
+.s-cake{height:calc(var(--H)*2.3 + 100dvh - var(--H))}
+#stage,canvas{mask-image:linear-gradient(black var(--fade,100%),transparent var(--end,101%))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.copy,.scroll{position:absolute;z-index:3}
+.copy{left:51.5%;top:52%;transform:translateY(-50%);width:44%}
+.label{display:flex;align-items:center;gap:15px;color:var(--gold);margin-bottom:var(--gap)}
+.label:before{content:"";width:3.6em;height:1px;background:currentColor;order:1}
+.label span{order:2}
+h1,.s-layers h2{font-size:clamp(54px,min(7.95vw,14svh),186px)}
+h1 span,h2 span{display:block;white-space:nowrap}
+em{color:var(--gold);font-style:normal}
+p{font-size:clamp(16px,1.28vw,25px);line-height:1.65;letter-spacing:-.012em;max-width:22em;margin:var(--gap) 0;color:var(--cream);text-wrap:pretty}
+.cta{gap:2.6em;min-height:clamp(54px,4.35vw,84px);font-size:clamp(14px,1.08vw,20px);font-weight:500}
+.arrow{width:2em;position:relative;height:1px;background:var(--gold);transition:transform .25s}
+.arrow:after{content:"";position:absolute;right:0;top:0;width:.55em;height:.55em;border:solid currentColor;border-width:1px 1px 0 0;transform:translateY(-50%) rotate(45deg);color:var(--gold)}
+.cta:hover .arrow{transform:translateX(5px);background:currentColor}
+.cta:hover .arrow:after{color:inherit}
+.scroll{bottom:3.8%;left:50%;transform:translateX(-50%);gap:20px;font-size:10px;color:var(--gold)}
+.scroll .arrow{transform:rotate(90deg);width:27px}
+.s-craft .copy{top:44%;font-size:clamp(36px,4.1vw,95px);line-height:1.14;letter-spacing:-.045em}
+.s-layers .copy{top:42%}
+.s-layers .label,.s-layers em{color:var(--caramel)}
+.s-layers p{color:inherit}
+.overlay{position:fixed;z-index:4;opacity:0;pointer-events:none;text-align:center;left:0;width:100%;top:15%}
+.overlay .label{justify-content:center;margin-bottom:2.4svh}
+.overlay h2{font-size:min(6vw,9svh)}
+#order{top:52%;left:55%;width:41%;transform:translateY(-50%);text-align:left}
+#order h2{font-size:min(5.65vw,10svh)}
+#order span{white-space:normal}
+#order:not([inert]){pointer-events:auto}
+dialog{padding:clamp(28px,5vw,72px);width:min(92vw,550px);background:var(--night);color:var(--cream);border:1px solid var(--accent)}
+dialog::backdrop{background:#130a06db}
+body:has(dialog[open]){overflow:hidden}
+.close{position:absolute;right:10px;top:10px;font-size:30px;width:44px}
+.links{display:grid;font-size:clamp(30px,3.5vw,54px);gap:22px}
+.links a{justify-content:start}
+dialog h2{font-size:40px;margin:18px 0}
+dialog p{font-size:15px;margin:16px 0}
+textarea{width:100%;background:var(--cream);padding:14px;resize:vertical;margin:10px 0 20px}
+[hidden]{display:none!important}
+@media(max-aspect-ratio:1/1),(max-width:700px){
+ :root{--gap:2svh;--edge:6vw}
+ .rail,.story{display:none}
+ header{padding-block:2.3svh}
+ .brand b{font-size:clamp(25px,5vw,40px)}
+ .brand small{font-size:clamp(6.6px,1.33vw,10.6px)}
+ nav{font-size:13px}
+ nav .outline{padding:0 1.2em}
+ .menu:before,.menu:after{width:27px}
+ .copy,.s-layers .copy,#order{width:90%;left:5%;text-align:center;top:14%;transform:none}
+ .label{justify-content:center;gap:10px;font-size:10px}
+ h1,.s-layers h2{font-size:min(15.3vw,8.7svh)}
+ p{font-size:clamp(14px,2.2vw,18px);margin-inline:auto;line-height:1.5}
+ .s-hero .copy{height:83%;pointer-events:none}
+ .s-hero .actions{position:absolute;bottom:2%;width:100%;pointer-events:auto}
+ .cta{min-height:48px;font-size:14px}
+ .scroll{display:none}
+ .s-craft .copy{top:75%;transform:translateY(-50%);font-size:min(9vw,5svh)}
+ .s-layers .copy{top:11%}
+ .s-layers p{max-width:24em}
+ #order{top:auto;bottom:6%}
+ #order h2,.overlay h2{font-size:min(10vw,6.3svh)}
+ #order span{white-space:nowrap}
+ #word{bottom:8%}
+}
+@media(max-height:740px) and (orientation:portrait){
+ .s-hero .copy{top:12%;height:87%}
+ .s-hero .actions{bottom:1%}
+ .s-hero p{margin-block:9px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ :root{--gap:10px}
+ header{padding-block:7px}.brand b{font-size:23px}.brand small{font-size:6px}
+ nav{font-size:12px}.copy{top:55%}h1,.s-layers h2{font-size:min(7.7vw,12svh)}
+ p{font-size:13px;line-height:1.35}.cta{min-height:44px;font-size:13px}
+ .scroll{display:none}.s-craft .copy{font-size:8svh}
+}
+
+/* Editorial photography and tasting notes */
+header.compact{padding-block:12px;background:var(--night);color:var(--text-light);border-bottom:1px solid #e7bd7033}
+.compact .brand b{font-size:27px}
+.compact .brand small{display:none}
+.preview{position:absolute;z-index:3;left:var(--edge);bottom:5%;gap:1.25vw;text-align:left}
+.preview img{object-fit:cover;width:clamp(68px,7vw,130px);height:auto;aspect-ratio:1.3}
+.preview b{font-size:clamp(18px,1.73vw,35px);letter-spacing:-.035em}
+.preview small{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:clamp(9px,.69vw,14px);text-transform:uppercase;letter-spacing:.16em;margin-top:9px}
+.preview:hover .arrow{transform:translateX(5px)}
+.s-craft h2{font-size:inherit;line-height:1.1;letter-spacing:-.045em}
+.s-craft p{max-width:27em;margin-bottom:0}
+.s-craft .copy{top:50%}
+#journal button{scroll-margin-top:90px}
+@media(max-width:800px){.links{font-size:clamp(24px,6vw,34px);gap:10px}}
+.s-hero .cta,.serving .cta{background:var(--gold);color:var(--night)}
+.s-hero .cta:hover,.serving .cta:hover{background:var(--ivory);border-color:var(--ivory)}
+:is(.s-hero,.serving) .cta .arrow{background:currentColor}
+:is(.s-hero,.serving) .cta .arrow:after{color:currentColor}
+#journal{position:relative;z-index:5;background:var(--cream)}
+#notes{display:grid;grid-template-columns:46% 44%;gap:10%;padding:clamp(94px,9vw,200px) 7vw;color:var(--text-dark);align-items:center}
+#notes :is(.label,em){color:var(--caramel)}
+#journal h2{font-size:clamp(54px,6.4vw,144px);line-height:1.04}
+#journal p{max-width:28em;color:inherit;font-size:clamp(15px,1.18vw,22px);line-height:1.7}
+.photographs{isolation:isolate;position:relative;aspect-ratio:4/5;overflow:hidden;background:#9d632c}
+.photographs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
+.photographs img[aria-hidden=true]{opacity:0;transform:scale(1.035)}
+.flavours{border-bottom:1px solid #8b4e2066}
+.flavours h3{margin:0;font:inherit}
+.flavours button{width:100%;min-height:clamp(60px,5.25vw,105px);border-top:1px solid #8b4e2066;justify-content:space-between;font:500 clamp(23px,2.05vw,44px) "Bodoni Moda",Georgia,serif;letter-spacing:-.04em}
+.flavours button:after{content:"+";font:300 24px Inter;color:var(--caramel)}
+.flavours button[aria-expanded=true]:after{content:"−"}
+.flavours button:hover,.flavours button[aria-expanded=true]{color:var(--caramel)}
+#notes .flavours p{margin:0 0 1.5em;max-width:32em;font-size:clamp(14px,1.08vw,20px)}
+#table{background:#130803;min-height:56.25vw;display:flex;align-items:center;padding:clamp(100px,8vw,165px) 7vw;isolation:isolate}
+#table img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% center;z-index:-2}
+#table:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100500cc,transparent 60%);z-index:-1}
+.serving{width:38vw}
+.drinks{display:flex;gap:2vw;margin-top:2vw}
+.drinks button{padding:0 0 .25em;border-bottom:1px solid transparent;font-size:clamp(14px,1.1vw,22px)}
+.drinks button[aria-pressed=true],.drinks button:hover{color:var(--gold);border-color:currentColor}
+#table p{max-width:26em;margin:0}
+.pairings{min-height:9em;padding:1.5em 0 2em;font-size:clamp(15px,1.18vw,22px)}
+footer{background:var(--night);padding:3.5vw var(--edge) 2.8vw}
+footer>div:not(.signature){display:flex;align-items:center;justify-content:space-between;font-size:clamp(13px,1vw,20px);gap:1vw}
+footer small{font-size:clamp(9px,.8vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+footer a:hover,footer button:hover{color:var(--gold)}
+footer .credit{max-width:none;margin:1.3em auto 0;text-align:center;font-size:clamp(13px,1vw,18px);color:var(--cream)}
+.credit a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.credit a:hover{color:var(--ivory)}
+.signature{font-size:20.2vw;line-height:1.25;text-align:center;letter-spacing:.003em;color:var(--cream);margin:1vw auto 2vw;border-bottom:1px solid #e7bd7055}
+@media(max-width:1050px){
+ #notes{grid-template-columns:44% 49%;gap:7%;padding-inline:5vw}
+ .serving{width:42vw}
+ #table{padding-inline:5vw}
+ #table:before{background:linear-gradient(90deg,#100500ed,#10050099 42%,transparent 71%)}
+}
+@media(max-aspect-ratio:1/1),(max-width:700px){
+ .preview{display:none}
+ .s-craft .copy{top:80%}
+ .s-craft p{max-width:32em;font-size:clamp(13px,1.9vw,17px);line-height:1.5}
+ .s-craft .label{display:none}
+ .s-craft h2{font-size:min(8.5vw,4.3svh)}
+}
+@media(max-width:800px){
+ #notes{display:flex;flex-direction:column;gap:32px;padding:94px 6vw 65px}
+ .photographs{width:100%;aspect-ratio:1.26;max-height:52svh}
+ .notes-body,.serving{width:100%}
+ #journal .label{justify-content:flex-start;margin-bottom:20px}
+ #journal h2{font-size:min(13.4vw,83px)}
+ #journal p{max-width:36em}
+ #table{padding:0;display:block}
+ #table img{position:relative;display:block;aspect-ratio:1.18;object-position:95% center;height:auto;z-index:0;mask-image:linear-gradient(black 80%,transparent)}
+ #table:before{display:none}
+ .serving{padding:12px 6vw 62px}
+ .drinks{gap:7vw;margin-top:20px}
+ #table p{max-width:34em}
+ footer{padding:28px 6vw}
+ footer>div:first-child{display:grid;grid-template-columns:1fr 1fr}
+ footer>div:first-child>*{justify-content:start}
+ footer>div:first-child>:nth-child(even){justify-content:end}
+ footer small{font-size:9px;letter-spacing:.1em}
+ .signature{font-size:19.5vw;margin:4vw auto}
+}
+@media(max-height:610px){.preview{display:none}.s-craft p{font-size:13px}.s-craft .label{display:none}}
+/* The same engraved branches, light and orbit follow the film. */
+#honeyArt{mask-image:linear-gradient(transparent,black 15%);position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;color:var(--gold);--dx:0px;--dy:0px}
+.botany{position:absolute;width:min(24vw,40svh);right:-2%;bottom:-4%;opacity:.64;transform:translate(var(--dx),var(--dy));transition:transform 1.4s ease-out}
+.botany.left{width:min(19vw,32svh);left:-2%;bottom:15%;opacity:.48;transform:scaleX(-1) translate(var(--dx),var(--dy)) rotate(-12deg)}
+.botany>use{transform-origin:95% 98%;animation:breeze 9s ease-in-out infinite alternate}
+.botany.left>use{animation-delay:-5s}
+.rings{position:absolute;left:23%;top:46%;width:min(54vw,92svh);transform:translate(-50%,-50%) rotate(-24deg);overflow:visible}
+.rings ellipse{fill:none;stroke:currentColor;stroke-width:.75;vector-effect:non-scaling-stroke}
+.rings .glint{stroke:#fff2c1;stroke-width:1.4;stroke-dasharray:2 98;animation:trace 18s linear infinite}
+.rings .satellite{animation:trace 25s linear reverse infinite;stroke-dasharray:.01 99.99;stroke-width:5;stroke-linecap:round}
+.motes{position:absolute;inset:0;transform:translate(calc(-1 * var(--dx)),calc(-1 * var(--dy)));transition:transform 1s ease-out}
+.motes i{position:absolute;border-radius:50%;width:var(--size);aspect-ratio:1;background:#ffda88;box-shadow:0 0 6px 1px #ffb73980;animation:float var(--life) ease-in-out var(--delay) infinite;opacity:.45}
+.motes i:nth-child(4n){filter:blur(1.8px)}
+.motes i:nth-child(9n){background:#fff1be;box-shadow:0 0 9px 2px #ffa63a99}
+#honeyArt.ivory{color:var(--caramel)}
+.ivory .rings .glint{stroke:#b07728}
+.ivory .motes i{background:#bb781e;box-shadow:0 0 5px #da933b99}
+.ivory .motes i:nth-child(9n){background:#985525}
+@keyframes float{0%,100%{opacity:0;transform:translate(0,5svh)}35%{opacity:.79}65%{opacity:.35}85%{opacity:.55}100%{transform:translate(var(--drift),-11svh)}}
+@keyframes trace{to{stroke-dashoffset:-100}}
+@keyframes breeze{from{transform:rotate(-1deg)}to{transform:rotate(2.5deg)}}
+
+@media(max-aspect-ratio:1/1),(max-width:700px){
+ .rings{width:min(104vw,54svh);left:45%;top:54%}
+ .botany{width:35vw;bottom:-3%;right:-11%;opacity:.4}
+ .botany.left{width:32vw;left:-5%;bottom:20%;opacity:.55}
+ .motes i:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #honeyArt *{animation:none;transition:none}
+ .motes{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="#honey"><b>MELORA</b><small>Artisan Honey Cake</small></a>
+<nav aria-label="Main"><a class="story" href="#story">Our Story</a><a class="story" href="#notes">Tasting Notes</a><a class="story" href="#table">Serving Ideas</a><a class="outline" href="#order">Order Now</a><button class="menu" aria-label="Open menu" aria-haspopup="dialog" aria-controls="links"></button></nav>
+</header>
+<div class="rail" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+<div id="lighting" aria-hidden="true"><div id="roast"></div><div id="milk"></div><div id="finish"></div><span id="word" class="serif">INDULGENCE</span></div>
+<div id="honeyArt" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <g id="leaf" fill="none" stroke="currentColor" stroke-width=".9">
+  <path d="M0 0C-20-40-44-57-24-133C-21-91 23-67 0 0Z"/>
+  <path d="M0 0C-1-62-32-77-24-133M-3-26Q-11-49-22-56M-7-44Q-26-68-28-83M-16-69Q-29-84-26-105M-4-29Q5-50-2-68M-12-57Q-10-75-18-92" stroke-width=".6"/>
+  <path d="M-7-16Q-32-70-30-85M-19-88Q-9-64-7-54M-26-95L-24-117" opacity=".58" stroke-width=".55"/>
+ </g>
+ <g id="filaments" stroke="currentColor" fill="none" stroke-width=".85">
+  <path d="M0 0Q-8-13-18-20M0 0L-9-25M0 0Q-4-14-2-30M0 0L5-24M0 0Q6-15 15-24M0 0L19-16"/>
+  <g fill="currentColor" stroke="none"><circle cx="-18" cy="-20" r="2"/><circle cx="-9" cy="-25" r="1.4"/><circle cx="-2" cy="-30" r="1.8"/><circle cx="5" cy="-24" r="1.6"/><circle cx="15" cy="-24" r="2.2"/><circle cx="19" cy="-16" r="1.3"/></g>
+ </g>
+ <g id="bloom">
+  <use href="#filaments"/><use href="#filaments" transform="rotate(90)"/><use href="#filaments" transform="rotate(180)"/><use href="#filaments" transform="rotate(270)"/>
+  <use href="#filaments" transform="rotate(35) scale(.6)"/><use href="#filaments" transform="rotate(135) scale(.66)"/><use href="#filaments" transform="rotate(227) scale(.7)"/>
+ </g>
+ <g id="sprig">
+  <g stroke="currentColor" fill="none" stroke-linecap="round">
+   <path d="M395 402Q323 350 266 265T110 108M377 389Q306 326 270 269T203 188" stroke-width="1.5"/>
+   <path d="M349 360Q301 291 313 167M286 295Q200 239 90 249M235 226Q228 124 202 99M175 159Q140 145 105 157M308 321Q288 289 292 232M307 320Q230 272 169 296M317 270Q317 197 363 149M231 186Q238 143 264 122M164 248L105 213M285 292Q215 249 183 260"/>
+  </g>
+  <use href="#leaf" transform="translate(126 121) rotate(-35) scale(.86)"/>
+  <use href="#leaf" transform="translate(177 160) rotate(-8) scale(.91)"/>
+  <use href="#leaf" transform="translate(166 155) rotate(-66) scale(.94)"/>
+  <use href="#leaf" transform="translate(232 195) rotate(23) scale(1.15)"/>
+  <use href="#leaf" transform="translate(316 247) rotate(7) scale(1.5)"/>
+  <use href="#leaf" transform="translate(318 232) rotate(48) scale(1.1)"/>
+  <use href="#leaf" transform="translate(210 257) rotate(-75) scale(1.25)"/>
+  <use href="#leaf" transform="translate(260 296) rotate(-102) scale(1.13)"/>
+  <use href="#leaf" transform="translate(346 351) rotate(-79) scale(1.2)"/>
+  <use href="#bloom" transform="translate(107 157) scale(.88)"/>
+  <use href="#bloom" transform="translate(158 197) scale(1.25)"/>
+  <use href="#bloom" transform="translate(96 208) scale(.75)"/>
+  <use href="#bloom" transform="translate(202 99) scale(.72)"/>
+  <use href="#bloom" transform="translate(281 172) scale(.92)"/>
+  <use href="#bloom" transform="translate(289 226) scale(.64)"/>
+  <use href="#bloom" transform="translate(173 298) scale(.76)"/>
+  <use href="#bloom" transform="translate(218 285) scale(.49)"/>
+ </g>
+</defs>
+</svg>
+<svg class="rings" viewBox="0 0 600 600">
+ <ellipse cx="300" cy="300" rx="298" ry="248" opacity=".34"/>
+ <ellipse cx="300" cy="300" rx="286" ry="240" opacity=".2"/>
+ <ellipse class="glint" cx="300" cy="300" rx="298" ry="248" pathLength="100"/>
+ <ellipse class="satellite" cx="300" cy="300" rx="286" ry="240" pathLength="100"/>
+</svg>
+<svg class="botany left" viewBox="0 0 400 400"><use href="#sprig"/></svg>
+<svg class="botany" viewBox="0 0 400 400"><use href="#sprig"/></svg>
+<div class="motes"></div>
+</div>
+<div id="stage"><div id="subject">
+<img src="assets/images/01-honey-dipper.webp" srcset="assets/images/01-honey-dipper-sm.webp 960w, assets/images/01-honey-dipper.webp 1920w" sizes="100vw" alt="Golden honey dripping from a wooden dipper">
+<img src="assets/images/02-honey-flow.webp" srcset="assets/images/02-honey-flow-sm.webp 960w, assets/images/02-honey-flow.webp 1920w" sizes="100vw" alt="A stream of honey flowing from the dipper">
+<img src="assets/images/03-medovik-layers.webp" srcset="assets/images/03-medovik-layers-sm.webp 960w, assets/images/03-medovik-layers.webp 1920w" sizes="100vw" alt="Thin honey biscuits and silky cream suspended in layers">
+<img src="assets/images/04-medovik-whole.webp" srcset="assets/images/04-medovik-whole-sm.webp 960w, assets/images/04-medovik-whole.webp 1920w" sizes="100vw" alt="A round Medovik coated in golden biscuit crumbs">
+<img src="assets/images/05-medovik-sliced.webp" srcset="assets/images/05-medovik-sliced-sm.webp 960w, assets/images/05-medovik-sliced.webp 1920w" sizes="100vw" alt="A slice of Medovik revealing alternating honey biscuit and cream layers">
+</div></div>
+<canvas aria-hidden="true"></canvas>
+<main>
+<section class="s-hero" id="honey">
+<div class="copy">
+<div class="label">01 <span>The Honey</span></div>
+<h1><span>GOLDEN</span><span>BY NATURE<em>.</em></span></h1>
+<div class="actions"><p>Every beautiful layer begins with the rich, golden sweetness of honey.</p>
+<a class="cta outline" href="#layers">Discover our Medovik <i class="arrow"></i></a></div>
+</div>
+<a class="preview" href="#notes"><img src="assets/images/preview.webp" alt="" width="100" height="72"><span><b class="serif">Classic Medovik</b><small>Tasting notes <i class="arrow"></i></small></span></a>
+<a class="scroll" href="#story">Scroll to explore <i class="arrow"></i></a>
+</section>
+<section class="s-craft" id="story"><div class="copy"><div class="label">Our story</div><h2><span>Slowly baked.</span><span>Carefully layered.</span><span><em>Worth every bite.</em></span></h2>
+<p>At MELORA, we make the honey cake we love to share. Our take on a traditional Eastern European Medovik starts with thin rounds of honey biscuit, baked one at a time.</p></div></section>
+<section class="s-layers" id="layers"><div class="copy">
+<div class="label">02 <span>The Craft</span></div>
+<h2><span>LAYER</span><span>BY LAYER<em>.</em></span></h2>
+<p>Delicate honey layers meet silky cream, creating a beautifully balanced cake with a soft, melt-in-your-mouth texture.</p>
+</div></section>
+<section class="s-cake" id="medovik">
+<div class="pin">
+<div class="overlay" id="slice"><div class="label">03 <span>The Medovik</span></div>
+<h2>THE PERFECT<br>SLICE<em>.</em></h2></div>
+<div class="overlay" id="order" inert><h2>MAKE IT<br><span>A SWEET MOMENT<em>.</em></span></h2>
+<p>Something special to share.</p><button class="cta outline" aria-haspopup="dialog">Order your Medovik <i class="arrow"></i></button></div>
+</div></section>
+<div id="journal">
+<section id="notes" aria-labelledby="notes-title">
+<div class="photographs">
+<img src="assets/images/slice.webp" srcset="assets/images/slice-sm.webp 640w, assets/images/slice.webp 1120w" sizes="(max-width:750px) 90vw, 42vw" width="1120" height="1400" loading="lazy" alt="A slice of Medovik with fine golden crumbs and alternating bands of biscuit and cream">
+<img src="assets/images/nectar.webp" srcset="assets/images/nectar-sm.webp 640w, assets/images/nectar.webp 1120w" sizes="(max-width:750px) 90vw, 42vw" width="1120" height="1400" loading="lazy" alt="Amber honey pouring into a glass jar beside fresh honeycomb" aria-hidden="true">
+<img src="assets/images/cream.webp" srcset="assets/images/cream-sm.webp 640w, assets/images/cream.webp 1120w" sizes="(max-width:750px) 90vw, 42vw" width="1120" height="1400" loading="lazy" alt="Silky cream spread over a freshly baked round of honey biscuit" aria-hidden="true">
+</div>
+<div class="notes-body">
+<div class="label">04 <span>Tasting notes</span></div>
+<h2 id="notes-title">Inside a slice<em>.</em></h2>
+<p>Press your fork through the crumbs. It slips straight through the soft layers beneath.</p>
+<div class="flavours">
+<h3><button aria-expanded="true" aria-controls="biscuit">Honey biscuit</button></h3>
+<p id="biscuit">The biscuits come out of the oven crisp. As the cake rests, they draw in moisture from the cream, softening right to the centre.</p>
+<h3><button aria-expanded="false" aria-controls="golden">Golden honey</button></h3>
+<p id="golden" hidden>Honey runs through the dough itself. In the oven its sweetness deepens, giving each biscuit a warm, caramelised edge.</p>
+<h3><button aria-expanded="false" aria-controls="silky">Silky cream</button></h3>
+<p id="silky" hidden>A thin spread of cream between each round brings a cool, smooth finish to the toasted flavour of the biscuit.</p>
+</div>
+</div>
+</section>
+<section id="table" aria-labelledby="table-title">
+<img src="assets/images/table.webp" srcset="assets/images/table-sm.webp 640w, assets/images/table.webp 1672w" sizes="100vw" width="1672" height="941" loading="lazy" alt="A whole Medovik and a slice on stoneware with a small coffee in afternoon sunlight">
+<div class="serving">
+<div class="label">05 <span>Serving ideas</span></div>
+<h2 id="table-title">At the table<em>.</em></h2>
+<div class="drinks" aria-label="Choose a pairing" role="group"><button aria-pressed="true">Coffee</button><button aria-pressed="false">Tea</button><button aria-pressed="false">Fresh fruit</button></div>
+<div aria-live="polite" class="pairings">
+<p>Try a short black alongside your slice. The bitter edge of the coffee brings out the caramel notes in the honey biscuit.</p>
+<p hidden>Pour a pot of Earl Grey for afternoon tea. A hint of bergamot cuts through the cream and leaves the honey lingering.</p>
+<p hidden>Add a handful of fresh raspberries just before serving. Their sharpness balances the honey, especially in a forkful with plenty of cream.</p>
+</div>
+<button class="cta outline enquire" aria-haspopup="dialog">Order your Medovik <i class="arrow"></i></button>
+</div>
+</section>
+<footer>
+<div><a href="#honey">Back to top ↑</a><a href="#story">Our story</a><a href="#notes">Tasting notes</a><button class="enquire" aria-haspopup="dialog">Order enquiry</button></div>
+<div class="signature serif" aria-hidden="true">MELORA</div>
+<div><small>© MELORA</small><small>Artisan Honey Cake</small><small>Australia</small></div>
+<p class="credit">A personal project by <a href="https://www.vasdev.au/" target="_blank" rel="noopener noreferrer">VasDev</a></p>
+</footer>
+</div>
+</main>
+<dialog id="links" aria-label="Chapters"><button class="close" aria-label="Close menu">×</button>
+<div class="links serif"><a href="#honey">The Honey</a><a href="#story">Our Story</a><a href="#layers">The Craft</a><a href="#medovik">The Medovik</a><a href="#notes">Tasting Notes</a><a href="#table">Serving Ideas</a><a href="#order">Order Now</a></div></dialog>
+<dialog id="enquiry" aria-labelledby="enquiry-title"><button class="close" aria-label="Close enquiry">×</button>
+<h2 id="enquiry-title">Classic Medovik</h2>
+<p>Copy or share your enquiry with MELORA. Your order is only confirmed once you hear back.</p>
+<label for="draft">Your enquiry</label>
+<textarea id="draft" rows="5">Hello MELORA, I’d like to order a Classic Medovik. Could you please confirm availability and pricing?</textarea>
+<button class="outline" id="copy">Copy enquiry</button>
+<button class="outline" id="share" hidden>Share</button><p role="status"></p></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const posters=all('#subject img'), subject=$('#subject'), canvas=$('canvas'), order=$('#order');
+const motion=matchMedia('(prefers-reduced-motion: reduce)'), portrait=matchMedia('(max-aspect-ratio:1/1),(max-width:700px)');
+const clamp=x=>Math.max(0,Math.min(x,1)), lerp=(a,b,t)=>a+(b-a)*t;
+function ramp(a,b,x){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
+const LAYERS_TOP=1.58,CAKE_TOP=2.77,PIN_LENGTH=1.3;
+const cuts=[0,.98,1.9,CAKE_TOP,CAKE_TOP+PIN_LENGTH];
+const timings=[[0,0],[.12,.1],[.33,.25],[.98,.38],[1.25,.48],[1.58,.6],[1.9,.75],[2.4,.9],[2.77,1]];
+const slicing=[[0,0],[.25,.15],[.65,.65],[.88,1],[1,1]];
+function map(x,points){
+ for(let i=1;i<points.length;i++){
+  const [a,b]=points[i-1],[c,d]=points[i];
+  if(x<=c)return lerp(b,d,clamp((x-a)/(c-a)));
+ }
+ return 1;
+}
+// Rebase the continuous production curve to the three individual source clips.
+function timeFor(index,s,p){
+ if(index===3)return map(p,slicing);
+ const start=map(cuts[index],timings);
+ return clamp((map(s,timings)-start)/(map(cuts[index+1],timings)-start));
+}
+let W,H,s=0,scheduled=false;
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+function resize(){
+ W=document.documentElement.clientWidth;H=$('.s-hero').getBoundingClientRect().height;
+ const scale=Math.min(devicePixelRatio,2,1920/W);
+ canvas.width=Math.round(W*scale);canvas.height=Math.round(innerHeight*scale);
+ schedule();
+}
+function compositor(){
+ const gl=canvas.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+ if(!gl)return;
+ const program=gl.createProgram();
+ function shader(type,source){
+  const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);
+  if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+  gl.attachShader(program,sh);
+ }
+ shader(gl.VERTEX_SHADER,'attribute vec2 pos; varying vec2 v;void main(){v=vec2(pos.x,-pos.y)*.5+.5;gl_Position=vec4(pos,0.,1.);}');
+ shader(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec2 v;
+ uniform sampler2D A,B;
+ uniform float m;
+ uniform vec4 rect;
+ uniform vec2 sourceIds;
+ uniform float alignment;
+ vec2 registeredUV(vec2 uv,float id){
+   if(id!=1.)return uv;
+   // Match the ribbed head at the splice, fading out the registration
+   // as the dipper rises. Keep the hanging stream vertical.
+   vec2 point=vec2(uv.x,min(uv.y,.40));
+   vec2 shift=mat2(.0206,.0316,-.0316,.0206)*point+vec2(-.00246,-.00043);
+   shift.x-=.012*smoothstep(.40,.49,uv.y);
+   return uv+alignment*shift;
+ }
+ bool outside(vec2 uv,float id){
+   if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))return true;
+   // Exclude the corner labels on the green backing, per export.
+   if(id==0.)return uv.x>.70 && uv.y>.93;
+   if(id==1.)return uv.x>.77 && uv.y>.94;
+   return (uv.x<.08 && uv.y<.10)||(uv.x>.855 && uv.y>.925);
+ }
+ vec4 key(vec3 c){
+   float d=c.g-max(c.r,c.b);
+   float a=1.-smoothstep(.07,.45,d);
+   if(a<.999)c=clamp((c-(1.-a)*vec3(.05,.97,.08))/max(a,.25),0.,1.);
+   c.g=min(c.g,max(c.r,c.b)*.99);
+   return vec4(c*a,a);
+ }
+ void main(){
+   vec2 uv=(v-rect.xy)/rect.zw+.5;
+   if(any(lessThan(uv,vec2(0.)))||any(greaterThan(uv,vec2(1.))))discard;
+   vec2 a=registeredUV(uv,sourceIds.x),b=registeredUV(uv,sourceIds.y);
+   vec4 ca=outside(a,sourceIds.x)?vec4(0.):key(texture2D(A,a).rgb);
+   vec4 cb=outside(b,sourceIds.y)?vec4(0.):key(texture2D(B,b).rgb);
+   float blend=m;
+   if(sourceIds.x==0. && sourceIds.y==1.){
+     // Let the wider stream travel down from the dipper rather than
+     // superimposing the two differently sized ribbons of honey.
+     float front=smoothstep(uv.y-.14,uv.y+.14,m*1.25);
+     blend=mix(m,front,smoothstep(.36,.47,uv.y));
+   }
+   gl_FragColor=mix(ca,cb,blend);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+ gl.useProgram(program);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const pos=gl.getAttribLocation(program,'pos');gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,2,gl.FLOAT,false,0,0);
+ const loc=n=>gl.getUniformLocation(program,n),mix=loc('m'),rect=loc('rect');
+ const ids=loc('sourceIds'),align=loc('alignment');
+ const textures=['A','B'].map((name,i)=>{
+  gl.uniform1i(loc(name),i);gl.activeTexture(gl.TEXTURE0+i);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.LINEAR);
+  for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+  return null;
+ });
+ let last='';
+ return ([a,b,f],box,idA,idB,weight)=>{
+  if(gl.isContextLost())return false;
+  const state=[f,...box,canvas.width,canvas.height,idA,idB,weight].join();
+  if(textures[0]===a&&textures[1]===b&&state===last)return true;
+  [a,b].forEach((frame,i)=>{
+   if(textures[i]===frame)return;
+   gl.activeTexture(gl.TEXTURE0+i);
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,frame);
+   textures[i]=frame;
+  });
+  gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform2f(ids,idA,idB);gl.uniform1f(align,weight);
+  gl.uniform4fv(rect,box);gl.uniform1f(mix,f);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  last=state;return true;
+ };
+}
+let render;
+function initGL(){try{render=compositor()}catch{render=null}schedule()}
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();render=null;schedule()});
+canvas.addEventListener('webglcontextrestored',initGL);
+class Clip{
+ constructor(name){this.url='assets/videos/'+name+'.mp4';this.cache=new Map();this.targets=[]}
+ async load(){
+  if(this.started||motion.matches||!render||!window.createImageBitmap)return;
+  this.started=true;
+  try{
+   let src=this.url;
+   if(location.protocol!=='file:'){
+    // Local static servers may ignore Range requests. A blob URL supports precise seeking.
+    const response=await fetch(this.url);
+    if(!response.ok||response.headers.get('Content-Type')?.includes('text/html'))return;
+    src=URL.createObjectURL(await response.blob());
+   }
+   const v=this.v=document.createElement('video');
+   v.hidden=v.muted=v.playsInline=true;v.preload='auto';
+   v.onloadeddata=()=>{
+    this.ready=Number.isFinite(v.duration)&&v.duration>0;
+    if(this.ready&&this!==clips[active])this.sample(this===clips[1]?joinTime():0);
+    schedule();
+   };
+   v.onerror=()=>{this.ready=false;this.targets=[];schedule()};
+   document.body.append(v);v.src=src;
+  }catch{this.ready=false}
+ }
+ get(k){
+  const frame=this.cache.get(k);
+  if(frame){this.cache.delete(k);this.cache.set(k,frame)}
+  return frame;
+ }
+ sample(t){
+  if(!this.ready)return;
+  // Sample at up to 24 Hz, including both endpoints.
+  this.steps=Math.ceil(this.v.duration*24);
+  const x=t*this.steps,lo=Math.floor(x),hi=Math.ceil(x);
+  this.targets=[lo,hi];
+  const a=this.get(lo),b=this.get(hi);this.pump();
+  if(a||b)return [a||b,b||a,x-lo];
+  for(let n=1;n<=5;n++){
+   const near=this.get(lo-n)||this.get(hi+n);
+   if(near)return [near,near,0];
+  }
+  // Keep the most recent decoded texture during a long seek.
+  const last=Array.from(this.cache.values()).at(-1);
+  if(last)return [last,last,0];
+ }
+ async pump(){
+  if(this.busy||!this.ready||motion.matches)return;
+  const k=this.targets.find(i=>!this.cache.has(i));
+  if(k===undefined)return;
+  this.busy=true;
+  const v=this.v,time=Math.min(k/this.steps*v.duration,Math.max(0,v.duration-.001));
+  try{
+   if(v.seeking||Math.abs(v.currentTime-time)>.0001)await new Promise((resolve,reject)=>{
+    let id,wait;
+    const timeout=setTimeout(()=>done(!v.seeking&&v.readyState>=2),1600);
+    function done(ok){
+     clearTimeout(timeout);clearTimeout(wait);v.onseeked=null;
+     if(id!=null)v.cancelVideoFrameCallback(id);
+     ok?resolve():reject();
+    }
+    v.onseeked=()=>{wait=setTimeout(()=>done(true),v.requestVideoFrameCallback?12:0)};
+    v.currentTime=time;
+    if(v.requestVideoFrameCallback)id=v.requestVideoFrameCallback((_,meta)=>{
+     if(!v.seeking&&Math.abs(meta.mediaTime-time)<.08)done(true);
+    });
+   });
+   const small=W<800;
+   const bitmap=await createImageBitmap(v,{resizeWidth:Math.min(v.videoWidth,small?960:1920),resizeQuality:'medium'});
+   this.cache.set(k,bitmap);this.trim(small?10:36);
+   this.retries=0;
+  }catch{
+   this.ready=false;
+   // Restart a stalled decoder once, keeping the already decoded frames.
+   if(!this.retries&&!v.error){this.retries=1;v.load()}
+  }
+  this.busy=false;schedule();this.pump();
+ }
+ trim(limit){
+  while(this.cache.size>limit){const k=this.cache.keys().next().value;this.cache.get(k).close();this.cache.delete(k)}
+ }
+}
+const clips=['01-honey-flow','02-layer-assembly','03-cake-formation','04-cake-slicing'].map(n=>new Clip(n));
+let active=-1;
+// Frame 10 has a continuous stream instead of a second falling drop.
+function joinTime(){return 10/Math.ceil(clips[1].v.duration*24)}
+function media(i,t,p){
+ if(i!==active){
+  clips.forEach((c,j)=>{if(i!==j){c.targets=[];c.trim(2)}});
+  active=i;
+ }
+ if(!motion.matches){clips[i].load();clips[i+1]?.load()}
+ let frames,idA=i,idB=i,alignment=0;
+ if(!motion.matches&&render){
+  const paired=i<2&&clips[0].ready&&clips[1].ready;
+  if(paired&&s>=.88&&s<=1.08){
+   const left=clips[0].sample(1)?.[0],right=clips[1].sample(joinTime())?.[0];
+   if(left||right){
+    frames=[left||right,right||left,ramp(.88,1.08,s)];
+    idA=left?0:1;idB=right?1:0;alignment=1;
+   }
+  }else{
+   let time=t;
+   if(paired&&i===0)time=clamp(t/timeFor(0,.88,0));
+   if(paired&&i===1){
+    const start=timeFor(1,1.08,0);
+    time=lerp(joinTime(),1,clamp((t-start)/(1-start)));
+    alignment=1-ramp(1.08,1.30,s);
+   }
+   frames=clips[i].sample(time);
+  }
+ }
+ const mobile=portrait.matches, layers=ramp(1.17,1.73,s),centre=ramp(2.12,2.77,s),end=ramp(.72,.92,p);
+ let x,y,width;
+ if(mobile){
+  x=lerp(Math.min(.47,.23*H/W),.5,layers)-.07*end;
+  y=lerp(.561-.29*ramp(.12,.68,s),.71,ramp(1.29,1.55,s))-.085*centre-.255*end;
+  width=lerp(Math.min(1.6*W,.71*H),Math.min(1.58*W,.84*H),layers);
+  width=lerp(width,Math.min(1.28*W,.82*H),centre);
+ }else{
+  x=lerp(.222,.265,layers)+.235*centre-.275*end;
+  y=lerp(.55,.49,layers)+.14*centre-.13*end;
+  width=lerp(Math.min(.88*W,1.54*H),Math.min(.82*W,1.42*H),layers);
+  width=lerp(width,Math.min(.93*W,1.3*H),centre);
+  width=lerp(width,Math.min(.72*W,1.43*H),end);
+ }
+ const height=width*9/16;
+ composeArt(x,y,width,layers,centre,end,p,mobile);
+ // Soften the exposed upper edge as the handle leaves the frame.
+ const exit=i===1?ramp(1.08,1.24,s)*(1-ramp(.6,.76,t)):0;
+ canvas.style.maskImage=exit?'linear-gradient(transparent 0%,black '+(exit*16)+'%,black var(--fade),transparent var(--end))':'';
+ let video=false;
+ if(frames)try{
+  const aspect=frames[0].height/frames[0].width;
+  let vx=x,vy=y,vw=width;
+  // The first two Kling exports have square framing. Match the last
+  // stack's diameter to the opening frame of the landscape clip.
+  if(Math.abs(aspect-1)<.03 && i<2){
+   const stack=ramp(.12,.77,i===1?t:0);
+   const size=mobile?Math.min(1.54*W,.51*H):Math.min(.86*W,1.11*H);
+   vw=lerp(size,width*.664,stack);
+   vx=lerp(mobile?Math.min(.47,size*.445/W):Math.min(.25,size*.43/W),x,stack);
+   vy=lerp(mobile?.565-.22*ramp(.12,.68,s):.596,y-.037*vw/H,stack);
+   if(i===1)vy-=(mobile?.065:.085)*Math.sin(Math.PI*stack);
+  }
+  video=render(frames,[vx,vy*H/innerHeight,vw/W,vw*aspect/innerHeight],idA,idB,alignment);
+ }catch{render=null}
+ canvas.hidden=!video;subject.hidden=!!video;
+ subject.style.transform='translate3d('+(x*W-width/2)+'px,'+(y*H-height/2)+'px,0)';
+ subject.style.width=width+'px';
+ const blend=motion.matches?Number(t>=.5):ramp(i===0?.05:i===3?.56:i===1?.38:.46,i===0?.48:i===3?.84:i===1?.58:.68,t);
+ posters.forEach((img,j)=>{
+  img.style.opacity=j===i?1-blend:j===i+1?blend:0;
+  img.setAttribute('aria-hidden',j!==i+Number(blend>=.5));
+ });
+}
+const art=$('#honeyArt'),motes=$('.motes');
+const orbit=art.querySelector('.rings'),branches=art.querySelectorAll('.botany');
+function composeArt(x,y,width,layers,centre,end,p,mobile){
+ // Follow the same coordinates as the film. The tall frame around the
+ // biscuits opens into a low ellipse as they settle into the cake.
+ const stack=mobile?ramp(1.28,1.65,s):layers;
+ const reveal=ramp(.22,.75,p);
+ const cream=ramp(1.24,1.51,s)*(1-ramp(2.18,2.56,s));
+ const startWidth=mobile?Math.min(1.04*W,.54*H):Math.min(.54*W,.92*H);
+ const startY=mobile?.54-.21*ramp(.12,.68,s):.46;
+ const cx=lerp(mobile?.45:.23,x+.061*reveal,stack);
+ const cy=lerp(startY,y+.03*reveal,stack);
+ const span=lerp(startWidth,width*(.626+.133*reveal),stack);
+ const ratio=lerp(1,lerp(1.16,.77,centre)+.1*end,stack);
+ const tilt=motion.matches?0:lerp(-24,10-18*centre+15*reveal,stack);
+ orbit.style.left=cx*W+'px';
+ orbit.style.top=cy*H+'px';
+ orbit.style.transform='translate(-50%,-50%) rotate('+tilt+'deg) scale('+span/startWidth+','+span*ratio/startWidth+')';
+ orbit.style.opacity=1-.23*cream-.21*centre;
+ art.classList.toggle('ivory',cream>.52);
+ motes.style.opacity=1-.32*cream;
+ const rise=centre*(1-end);
+ branches[0].style.translate=(-4*stack+5*rise)+'vw '+(mobile?18*stack:18*centre)+'svh';
+ branches[1].style.translate=(mobile?4*stack:2*stack-4*rise)+'vw '+(-6*rise+4*end)+'svh';
+ branches[0].style.opacity=(mobile?.55:.48)*(1-.65*cream);
+ branches[1].style.opacity=(mobile?.4:.64)*(1-.47*cream-.24*end);
+}
+// Fixed positions keep the light pattern stable across refreshes.
+for(let n=0;n<84;n++){
+ const i=document.createElement('i');
+ const x=(n*61.8034)%100,y=(n*43.73+11)%100;
+ if(x>49&&x<94&&y>14&&y<80)continue;
+ i.style.cssText='left:'+x+'%;top:'+y+'%;--size:'+(1+n%5*.75)+'px;--life:'+(7+n%8)+'s;--delay:-'+(n*3.21%14)+'s;--drift:'+(n%7-3)*8+'px';
+ motes.append(i);
+}
+addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||motion.matches||art.hidden)return;
+ art.style.setProperty('--dx',(e.clientX/W-.5)*22+'px');
+ art.style.setProperty('--dy',(e.clientY/H-.5)*16+'px');
+},{passive:true});
+function update(){
+ scheduled=false;
+ const target=Math.min(4.07,Math.max(0,scrollY/H));
+ const journalTop=$('#journal').getBoundingClientRect().top;
+ art.hidden=journalTop<=0;
+ art.style.opacity=ramp(0,.85,journalTop/innerHeight);
+ $('header').classList.toggle('compact',journalTop<Math.min(145,H*.17));
+ $('.rail').hidden=journalTop<innerHeight*.93;
+ $('.preview').style.opacity=1-ramp(.02,.22,target);
+ const covered=journalTop<=0;
+ $('.pin').inert=covered;
+ for(const surface of [canvas,$('#stage'),$('#lighting')])surface.style.visibility=covered?'hidden':'';
+
+ s=motion.matches||Math.abs(target-s)<.001?target:lerp(s,target,.24);
+ if(s!==target)schedule();
+ const p=clamp((s-CAKE_TOP)/PIN_LENGTH),i=s<.98?0:s<1.9?1:s<CAKE_TOP?2:3;
+ const narrow=portrait.matches;
+ $('.s-hero').inert=s>(narrow?.11:.31);
+ const hold=(start,amount)=>Math.min(amount,Math.max(0,s-start))*H+'px';
+ $('.s-layers .copy').style.translate='0 '+hold(1.58,.76);
+ $('.s-craft .copy').style.translate='0 '+hold(.84,.55);
+ $('.s-hero .copy').style.opacity=1-ramp(narrow?.015:.1,narrow?.11:.36,s);
+ $('.scroll').style.opacity=1-ramp(0,.18,s);
+ const stream=ramp(.07,.31,s)*(1-ramp(1.28,1.58,s));
+ const edge=narrow?Math.min(57,27+Math.min(1.6*W/H,.71)*28):55+Math.min(.88*W/H,1.54)*28;
+ for(const surface of [canvas,$('#stage')]){
+  surface.style.setProperty('--end',lerp(105,edge,stream)+'%');
+  surface.style.setProperty('--fade',lerp(100,edge-6,stream)+'%');
+ }
+ const light=ramp(1.24,1.51,s),dark=ramp(2.18,2.56,s);
+ $('#roast').style.opacity=ramp(.18,.95,s);
+ $('#milk').style.opacity=light;
+ $('#finish').style.opacity=dark;
+ $('#word').style.opacity=.56*ramp(1.44,1.83,s)*(1-dark);
+ const onCream=light>.6&&dark<.42;
+ $('header').classList.toggle('dark',onCream);
+ $('.rail').classList.toggle('dark',onCream);
+ all('.rail i').forEach((el,k)=>el.classList.toggle('active',k===(s<1.38?0:s<2.4?1:2)));
+ $('.s-hero .actions').style.opacity=portrait.matches?1-ramp(0,.13,s):1;
+ $('.s-craft .copy').style.opacity=ramp(.36,.70,s)*(1-ramp(1.16,1.32,s));
+ $('.s-layers .copy').style.opacity=ramp(narrow?1.62:1.44,narrow?1.75:1.58,s)*(1-ramp(2.04,2.27,s));
+ $('#slice').style.opacity=ramp(0,.15,p)*(1-ramp(.75,.85,p));
+ $('#slice h2').style.opacity=ramp(.2,.35,p);
+ order.style.opacity=ramp(.88,.98,p);
+ order.inert=p<=.88||journalTop<innerHeight*.5;
+ if(!covered)media(i,timeFor(i,s,p),p);
+}
+function sway(){
+ for(const surface of [canvas,$('#stage')]){
+ surface.getAnimations().forEach(a=>a.cancel());
+ if(!motion.matches&&scrollY===0){
+  const a=surface.animate([{rotate:'0deg'},{rotate:'2deg'},{rotate:'0deg'}],{duration:4500,iterations:Infinity,easing:'ease-in-out'});
+  const stop=()=>{
+   const angle=getComputedStyle(surface).rotate;a.cancel();
+   if(!motion.matches)surface.animate([{rotate:angle},{rotate:'0deg'}],{duration:320});
+  };
+  addEventListener('scroll',stop,{once:true});
+ }
+ }
+}
+const rise=[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}];
+const ease={duration:950,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'};
+const entrance=all('.brand,nav,.s-hero .label,h1 span,.s-hero p,.s-hero .cta');
+if(!motion.matches&&!scrollY)entrance.forEach(el=>el.style.opacity=0);
+Promise.allSettled([document.fonts.ready,posters[0].decode()]).then(()=>{
+ entrance.forEach((el,j)=>{
+  el.style.opacity='';
+  if(!motion.matches&&!scrollY)el.animate(rise,{...ease,delay:j*85});
+ });
+ sway();
+});
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries)if(entry.isIntersecting){
+  if(!motion.matches)entry.target.animate(rise,ease);
+  observer.unobserve(entry.target);
+ }
+},{threshold:.35});
+all('.s-craft h2 span,.s-layers .label,.s-layers h2,.s-layers p,.notes-body,.serving').forEach(el=>observer.observe(el));
+const links=$('#links'),enquiry=$('#enquiry'),draft=$('#draft');
+$('.menu').onclick=()=>links.showModal();
+all('#order button,.enquire').forEach(button=>button.onclick=()=>enquiry.showModal());
+const flavours=all('.flavours button'),photos=all('.photographs img');
+flavours.forEach((button,index)=>button.onclick=()=>{
+ const open=button.getAttribute('aria-expanded')!=='true';
+ flavours.forEach((item,j)=>{
+  item.setAttribute('aria-expanded',j===index&&open);
+  $('#'+item.getAttribute('aria-controls')).hidden=j!==index||!open;
+  photos[j].setAttribute('aria-hidden',j!==(open?index:0));
+ });
+});
+const drinks=all('.drinks button'),pairings=all('.pairings p');
+drinks.forEach((button,index)=>button.onclick=()=>{
+ drinks.forEach((item,j)=>{
+  item.setAttribute('aria-pressed',j===index);
+  pairings[j].hidden=j!==index;
+ });
+});
+all('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(draft.value);$('[role=status]').textContent='Enquiry copied.'}
+ catch{draft.select();$('[role=status]').textContent='Select Copy on your device to copy your enquiry.'}
+};
+if(navigator.share){
+ $('#share').hidden=false;
+ $('#share').onclick=()=>navigator.share({text:draft.value}).catch(()=>{});
+}
+function jump(hash,instant=false){
+ const position={'#honey':0,'#story':.84,'#layers':portrait.matches?1.8:LAYERS_TOP,'#medovik':CAKE_TOP+.52,'#order':4.07,'#notes':0,'#table':0}[hash];
+ if(position===undefined)return;
+ if(links.open)links.close();
+ const top=hash==='#notes'||hash==='#table'?scrollY+$(hash).getBoundingClientRect().top-(hash==='#table'?72:0):position*H;
+ scrollTo({top,behavior:instant||motion.matches?'instant':'smooth'});
+}
+all('a[href^="#"]').forEach(a=>a.onclick=e=>{e.preventDefault();jump(a.hash)});
+addEventListener('hashchange',()=>jump(location.hash));
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',resize);
+motion.onchange=()=>{document.getAnimations().forEach(a=>a.cancel());sway();schedule()};
+initGL();resize();
+if(location.hash)jump(location.hash,true);
+s=Math.min(scrollY/H,4.07);
+</script>
+</body>
+</html>

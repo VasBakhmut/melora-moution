@@ -1,0 +1,11 @@
+/MELORA-Kling/
+/MELORA-Kling.zip
+/assets/keyframes/
+/assets/videos/README.md
+/dist/
+.vercel/
+node_modules/
+.env*
+*.log
+.DS_Store
+Thumbs.db
